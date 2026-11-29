@@ -40,6 +40,11 @@ $navbar-padding-y: 0.75rem;
   color: $primary;
 }
 
+// Keep anchored headings (e.g. research.html#galls) clear of the fixed navbar.
+h2[id], h3[id], section[id] {
+  scroll-margin-top: 5rem;
+}
+
 // Content headings.
 h1, h2, h3, h4 {
   letter-spacing: -0.01em;
@@ -102,4 +107,141 @@ button:focus-visible {
 .pub-links {
   display: block;
   font-size: 0.9rem;
+}
+
+// Software list (templates/software.ejs).
+.sw-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.sw-item {
+  margin-bottom: 1.75rem;
+}
+
+.sw-name {
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sw-desc,
+.sw-meta {
+  margin-bottom: 0.25rem;
+}
+
+.sw-meta {
+  font-size: 0.9rem;
+  color: $secondary;
+}
+
+// Figure placeholder (shortcodes/figure-placeholder.lua): gray box, crossed
+// diagonals. Same aspect ratio for every research-line image.
+$placeholder-aspect: 3 / 2;
+
+.fig-placeholder {
+  margin: 0 0 1rem 0;
+}
+
+.fig-placeholder-box {
+  aspect-ratio: $placeholder-aspect;
+  width: 100%;
+  border: 1px solid rgba($body-color, 0.35);
+  background-color: rgba($body-color, 0.05);
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - 0.5px),
+      rgba($body-color, 0.35) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px),
+      rgba($body-color, 0.35) 50%, transparent calc(50% + 0.5px));
+}
+
+.fig-placeholder figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: $secondary;
+}
+
+// Home page.
+.home-intro {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.75rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+.home-portrait {
+  display: block;
+  width: 180px;
+  height: auto;
+  border-radius: 4px;
+}
+
+.home-intro p {
+  margin-top: 0;
+}
+
+.home-intro > p {
+  margin-bottom: 0;
+}
+
+.home-links {
+  margin-top: 0.75rem;
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.home-card {
+  border: 1px solid rgba($body-color, 0.15);
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+.home-card h3 {
+  font-size: 1.05rem;
+  margin-top: 0;
+}
+
+.home-card p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+// Research page: text and figure side by side on wide screens.
+.research-block {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.research-figure .fig-placeholder {
+  margin-top: 0.25rem;
+}
+
+#quarto-content h4 {
+  font-size: 1rem;
+  margin-top: 1.25rem;
+}
+
+.pub-compact .pub-item {
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 767.98px) {
+  .home-intro,
+  .research-block,
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .home-intro {
+    gap: 1rem;
+  }
 }

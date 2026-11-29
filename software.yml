@@ -1,0 +1,26 @@
+# Repositories listed on the Software page (templates/software.ejs).
+# Fields:
+#   name:        display name
+#   url:         repository URL (https); the CI link check fails on dead links
+#   description: one line; *text* is shown in italics
+#   language:    main language(s); leave empty for a visible TODO
+#   show:        true/false. Keep false until the repository exists.
+# Order here is the order on the page.
+
+- name: Rhodafra-hyles
+  url: https://github.com/vmoreg00/Rhodafra_Hyles_phylogenomics
+  description: Analysis code for the phylogenomics of *Hyles* and *Rhodafra* (Moreno-González et al., accepted, *Genome Biology and Evolution*).
+  language: ""
+  show: true
+
+- name: mosquito
+  url: https://github.com/vmoreg00/mosquito
+  description: Analysis of introgression between populations of *Culex pipiens*.
+  language: ""
+  show: true
+
+- name: taxonomist
+  url: https://github.com/vmoreg00/taxonomy-R-package
+  description: R package to accelerate taxonomy (poster, XX Congreso Ibérico de Entomología, 2023).
+  language: R
+  show: true

@@ -17,5 +17,10 @@ How these entries currently display on the Publications page:
 
 ## Content
 
-- [ ] Specimen photos for the Research page (placeholders until then).
+- [ ] `software.yml`: main language of Rhodafra-hyles and mosquito.
+
+- [ ] Specimen photos for the Research page (placeholders until then):
+      *Hyles*/*Rhodafra* specimen, slide-mounted aphid, aphid gall.
+      Replace `{{< figure-placeholder ... >}}` in `research.qmd` with the image
+      (same 3:2 aspect ratio, alt text).
 - [ ] `cv.pdf` (the download link stays hidden until the file exists).

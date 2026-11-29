@@ -1,9 +1,160 @@
 ---
 title: "Research"
-description: "Research lines: phylogenomics and reticulate evolution, aphid systematics, aphid-induced galls."
+description: "Phylogenomics and reticulate evolution of hawkmoths; earlier work on aphid systematics, aphid-induced galls and Lipara."
+# Related publications and conference contributions are filtered by the
+# `lines` tags in publications.yml.
+listing:
+  - id: pubs-phylogenomics
+    contents: generated/publications.yml
+    template: templates/pub-compact.ejs
+    include: {lines: phylogenomics}
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 1000
+  - id: talks-phylogenomics
+    contents: generated/presentations.yml
+    template: templates/presentations.ejs
+    include: {lines: phylogenomics}
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 1000
+  - id: pubs-aphids
+    contents: generated/publications.yml
+    template: templates/pub-compact.ejs
+    include: {lines: aphids}
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 1000
+  - id: pubs-galls
+    contents: generated/publications.yml
+    template: templates/pub-compact.ejs
+    include: {lines: galls}
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 1000
+  - id: talks-galls
+    contents: generated/presentations.yml
+    template: templates/presentations.ejs
+    include: {lines: galls}
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 1000
+  - id: pubs-lipara
+    contents: generated/publications.yml
+    template: templates/pub-compact.ejs
+    include: {lines: lipara}
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 1000
+  - id: talks-lipara
+    contents: generated/presentations.yml
+    template: templates/presentations.ejs
+    include: {lines: lipara}
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 1000
 ---
 
-<!-- TODO: content added in Phase 1, step 4 -->
-::: {.todo}
-Content pending (Phase 1, step 4).
+## Current work
+
+### Phylogenomics and reticulate evolution of *Hyles* and *Rhodafra* {#phylogenomics}
+
+:::: {.research-block}
+::: {.research-text}
+**Question.** How did the hawkmoth genera *Hyles* and *Rhodafra* diversify, and does discordance among gene trees reflect gene flow or incomplete lineage sorting?
+
+**Study system.** *Hyles* and *Rhodafra* (Lepidoptera: Sphingidae): fresh tissue of several *Hyles* species and historical DNA from museum specimens of both *Rhodafra* species, including the endemic *Hyles* lineages of Hawaii.
+
+**Approach.** Genome-wide SNP data from short-read sequencing; damage assessment of historical DNA (mapDamage2); nuclear and mitochondrial phylogenies; coalescent species trees (ASTRAL, SVDquartets) and concordance factors; tests of introgression against incomplete lineage sorting (Dsuite, HyDe, QuIBL, TWISST); ancestral range estimation (BioGeoBEARS). All analyses run as reproducible Bash, R and Python workflows on a SLURM cluster.
+
+**Main results.** *Hyles* and *Rhodafra* are reciprocally monophyletic sister genera. Within *Hyles*, extensive mito-nuclear discordance and low concordance factors indicate reticulate evolution: ancient admixture and incomplete lineage sorting shaped the deep phylogeny, gene flow was detected between *Rhodafra* and the *Hyles* lineage sister to *H. lineata*, and the Hawaiian endemic clade may have a hybrid origin. Biogeographic analyses support subset speciation, not founder-event speciation.
+
+**Carried out at** Senckenberg Natural History Collections Dresden (2025–2026).
+
+**Code:** [Rhodafra-hyles](https://github.com/vmoreg00/Rhodafra_Hyles_phylogenomics)
+:::
+
+::: {.research-figure}
+{{< figure-placeholder "Specimen of *Hyles* or *Rhodafra*" >}}
+:::
+::::
+
+#### Publications
+
+::: {#pubs-phylogenomics}
+:::
+
+#### Conference contributions
+
+::: {#talks-phylogenomics}
+:::
+
+## Earlier work
+
+### Aphid systematics {#aphid-systematics}
+
+:::: {.research-block}
+::: {.research-text}
+**Question.** Which aphid species occur in poorly studied regions and on which host plants, and how are they distinguished?
+
+**Study system.** Aphids (Hemiptera: Aphididae): *Aphis* and *Uroleucon* species from Argentina and Chile; Iberian records of *Hyalopterus*, *Tinocallis*, *Prociphilus*, *Brachycolus* and *Longicaudinus*.
+
+**Approach.** Morphological study of whole-mount preparations; descriptions of new species and of previously unknown sexual morphs; COI-based phylogenetic analyses within taxonomic studies.
+:::
+
+::: {.research-figure}
+{{< figure-placeholder "Slide-mounted aphid" >}}
+:::
+::::
+
+#### Publications
+
+::: {#pubs-aphids}
+:::
+
+### Aphid-induced galls {#galls}
+
+:::: {.research-block}
+::: {.research-text}
+**Question.** What is the adaptive significance of the galls induced by aphids of the tribes Fordini and Pemphigini? (PhD thesis, University of León, 2024.)
+
+**Study system.** Galls induced by Fordini and Pemphigini aphids, including nine galls on *Populus nigra* in the Iberian Peninsula and galls of *Geoica utricularia*.
+
+**Approach.** Study of histological preparations under light and electron microscopy; physiological analyses of gall tissue (starch, phenolics, amino acids); statistical comparison of gall structure across hosts and host varieties; effect of parasitoids (*Monoctonia pistaciaecola*) on gall development.
+:::
+
+::: {.research-figure}
+{{< figure-placeholder "Aphid gall" >}}
+:::
+::::
+
+#### Publications
+
+::: {#pubs-galls}
+:::
+
+#### Conference contributions
+
+::: {#talks-galls}
+:::
+
+### *Lipara* and gall-inquiline chloropids {#lipara}
+
+New distribution data for *Lipara* Meigen (Diptera: Chloropidae) and its gall-inquiline chloropids in the Iberian Peninsula.
+
+#### Publications
+
+::: {#pubs-lipara}
+:::
+
+#### Conference contributions
+
+::: {#talks-lipara}
 :::

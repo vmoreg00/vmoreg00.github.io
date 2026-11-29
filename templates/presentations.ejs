@@ -1,0 +1,17 @@
+<%
+// Conference contributions. Data: generated/presentations.yml
+// (scripts/build_publications.py), already sorted newest first; filtered by
+// the listing's `include:` where used. HTML fields are escaped by the script
+// and output raw. Quarto uses lodash templates: the '=' tag is raw, the '-'
+// tag escapes (reverse of EJS).
+%>
+<ul class="pub-list pub-compact">
+<% for (const item of items) { %>
+<li class="pub-item">
+<span class="pub-authors"><%= item.authors %></span>
+<span class="pub-date">(<%- item.year %>).</span>
+<span class="pub-title"><%= item.title %>.</span>
+<span class="pub-venue"><%= item.kind %>, <%= item.event %>, <%= item.venue %>.</span>
+</li>
+<% } %>
+</ul>

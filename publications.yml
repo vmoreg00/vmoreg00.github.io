@@ -5,6 +5,8 @@
 #   lines: research-line tags used to link papers from the Research page;
 #          must be listed under `tags:` below
 #   links: optional extra links (pdf, data, code); DOI is read from the .bib
+# presentations: every @presentation entry (congress communications, shown
+#   on the CV); `lines` links it from the Research page (may be empty).
 # DRAFT proposal by Claude — review every `show` value. Entries marked
 # "# CHECK" are ones where the tag or the inclusion is a guess.
 
@@ -26,7 +28,7 @@ publications:
   martinez2021experimental:  {show: true,  lines: [galls]} 
   manga2021elucidating:      {show: false, lines: [other]}
   armentia2020occupational:  {show: false, lines: [other]}
-  alvarez2020microscopic:    {show: true,  lines: [galls, aphids]}
+  alvarez2020microscopic:    {show: true,  lines: [galls]}
   casiraghi2020description:  {show: true,  lines: [aphids]}
   nafria2019species:         {show: true,  lines: [aphids]}
   moreno2018especies:        {show: true,  lines: [aphids]}
@@ -34,3 +36,17 @@ publications:
   moreno2018new:             {show: true,  lines: [lipara]}
   villegas2017hombre:        {show: false, lines: [other]}   # outreach article
   gonzalez2015nueva:         {show: true,  lines: [other]}
+
+presentations:
+  smbe2026:                  {lines: [phylogenomics, introgression]}
+  iberico2025:               {lines: [phylogenomics]}
+  seea2024a:                 {lines: []}
+  seea2024b:                 {lines: []}
+  seea2024c:                 {lines: []}
+  iberico2023taxonomist:     {lines: []}
+  iberico2023monoctonia:     {lines: [galls]}
+  iberico2019culex:          {lines: []}
+  aeento2017geoica:          {lines: [galls]}
+  aeento2017lipara:          {lines: [lipara]}
+  aeento2017hyalopterus:     {lines: []}
+  hpis2017:                  {lines: []}
