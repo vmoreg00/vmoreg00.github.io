@@ -75,9 +75,10 @@ Input assumptions checked by `scripts/build_publications.py`:
 `scripts/check_site.sh` validates the rendered site:
 
 - `internal` (default): HTML validation with the Nu Html Checker, plus
-  internal links and anchors with lychee (offline). Two duplicate IDs that
-  Quarto itself writes in `<head>` (`quarto-bootstrap`,
-  `quarto-text-highlighting-styles`) are filtered out.
+  internal links and anchors with lychee (offline). Errors in markup that
+  Quarto itself writes in `<head>` (duplicate IDs `quarto-bootstrap` and
+  `quarto-text-highlighting-styles`, the `append-hash` attribute on `<link>`)
+  are filtered out.
 - `external`: links to other sites. Hosts that block automated requests
   (HTTP 403/429) are accepted; Google Scholar is skipped. In CI this step
   reports only and does not block deployment.

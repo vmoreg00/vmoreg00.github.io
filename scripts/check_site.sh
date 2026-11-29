@@ -13,9 +13,10 @@ set -euo pipefail
 SITE_DIR="${SITE_DIR:-_site}"
 VNU_JAR="${VNU_JAR:-vnu.jar}"
 MODE="${1:-internal}"
-# Duplicate IDs emitted by Quarto itself in <head> (light/dark stylesheet
-# links); not fixable from site sources.
-VNU_FILTER='.*Duplicate ID .quarto-(bootstrap|text-highlighting-styles).*'
+# Errors in markup that Quarto itself writes in <head> for the light/dark
+# stylesheet links (duplicate IDs, non-standard `append-hash` attribute);
+# not fixable from site sources. Anything else fails the check.
+VNU_FILTER='.*(Duplicate ID .quarto-(bootstrap|text-highlighting-styles).|Attribute .append-hash. not allowed on element .link.).*'
 # Sites that block automated requests (403/429) are accepted, not failed.
 LYCHEE_ACCEPT='200..=299,403,429'
 LYCHEE_EXCLUDE='scholar\.google\.'
