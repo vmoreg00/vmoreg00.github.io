@@ -1,0 +1,92 @@
+# Build the site, validate it, and deploy to GitHub Pages.
+# Pull requests: build + checks only. Pushes to master: build + checks + deploy.
+# Repository setting required once: Settings → Pages → Source: GitHub Actions.
+
+name: Build and deploy
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Keep QUARTO_VERSION in sync with `quarto-required` in _quarto.yml and README.md.
+  QUARTO_VERSION: "1.12.3"
+  PYTHON_VERSION: "3.13"
+  # Nu Html Checker, from the npm package vnu-jar (tarball SHA-1 from the registry).
+  VNU_VERSION: "26.11.9"
+  VNU_SHA1: "800d9d49bef981ec23625315a6be3f54ba4afad3"
+  LYCHEE_VERSION: "0.24.2"
+  LYCHEE_SHA256: "1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install pre-render dependencies
+        run: pip install -r requirements.txt
+
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
+        with:
+          version: ${{ env.QUARTO_VERSION }}
+
+      - name: Render site
+        run: quarto render
+
+      - name: Install validation tools
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tools"
+          cd "$RUNNER_TEMP/tools"
+          curl -fsSL -o vnu.tgz "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_VERSION}.tgz"
+          echo "${VNU_SHA1}  vnu.tgz" | sha1sum -c -
+          tar -xzf vnu.tgz package/build/dist/vnu.jar
+          echo "VNU_JAR=$RUNNER_TEMP/tools/package/build/dist/vnu.jar" >> "$GITHUB_ENV"
+          curl -fsSL -o lychee.tgz \
+            "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${LYCHEE_SHA256}  lychee.tgz" | sha256sum -c -
+          tar -xzf lychee.tgz --strip-components=1
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+          java -version
+
+      - name: Validate HTML and internal links
+        run: bash scripts/check_site.sh internal
+
+      - name: Check external links (report only)
+        continue-on-error: true
+        run: bash scripts/check_site.sh external
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

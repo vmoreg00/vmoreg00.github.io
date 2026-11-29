@@ -70,4 +70,56 @@ Input assumptions checked by `scripts/build_publications.py`:
 - Author names are shown as surname plus initials (`Nieto Nafría JM`);
   lowercase particles in the given-name part (`de`, `dos`) are dropped.
 
-<!-- TODO (Phase 1, step 5): pre-render requirements, CI checks, deployment -->
+## Checks
+
+`scripts/check_site.sh` validates the rendered site:
+
+- `internal` (default): HTML validation with the Nu Html Checker, plus
+  internal links and anchors with lychee (offline). Two duplicate IDs that
+  Quarto itself writes in `<head>` (`quarto-bootstrap`,
+  `quarto-text-highlighting-styles`) are filtered out.
+- `external`: links to other sites. Hosts that block automated requests
+  (HTTP 403/429) are accepted; Google Scholar is skipped. In CI this step
+  reports only and does not block deployment.
+
+To run it locally you need Java 11+, `vnu.jar` (npm package `vnu-jar`, version
+in the workflow file) and `lychee` (version in the workflow file):
+
+```bash
+VNU_JAR=/path/to/vnu.jar scripts/check_site.sh internal
+scripts/check_site.sh external
+```
+
+## Deployment
+
+`.github/workflows/deploy.yml` runs on every push to `master`, on pull
+requests and on manual dispatch:
+
+1. Install Python packages (`requirements.txt`) and Quarto 1.12.3.
+2. `quarto render` (runs the publications pre-render step).
+3. Validate HTML and internal links; any error stops the workflow.
+4. Check external links (report only).
+5. On `master` only: deploy `_site/` to GitHub Pages.
+
+One-time repository setting: **Settings → Pages → Build and deployment →
+Source: GitHub Actions**.
+
+To publish a change:
+
+```bash
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+Progress and errors: the repository's **Actions** tab. The site is served at
+<https://vmoreg00.github.io>.
+
+### Updating pinned versions
+
+- Quarto: `QUARTO_VERSION` in the workflow, `quarto-required` in
+  `_quarto.yml`, and this README.
+- Python packages: `requirements.txt`.
+- Validation tools: `VNU_VERSION`/`VNU_SHA1` and `LYCHEE_VERSION`/`LYCHEE_SHA256`
+  in the workflow (checksums from the npm registry and the lychee release page).
+- GitHub Actions are pinned by commit SHA, with the version in a comment.
