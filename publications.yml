@@ -2,11 +2,13 @@
 # Source of the bibliographic data: MyPublications.bib (keys must match).
 # Fields:
 #   show:  true/false — whether the entry appears on the site
-#   lines: research-line tags used to link papers from the Research page
-#          (phylogenomics, introgression, popgen, aphids, galls, lipara, other)
+#   lines: research-line tags used to link papers from the Research page;
+#          must be listed under `tags:` below
 #   links: optional extra links (pdf, data, code); DOI is read from the .bib
 # DRAFT proposal by Claude — review every `show` value. Entries marked
 # "# CHECK" are ones where the tag or the inclusion is a guess.
+
+tags: [phylogenomics, introgression, popgen, aphids, galls, lipara, other]
 
 publications:
   moreno26rhodafra:          {show: true,  lines: [phylogenomics, introgression]}

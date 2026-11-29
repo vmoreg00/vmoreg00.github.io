@@ -1,0 +1,4 @@
+# Pre-render dependencies (scripts/build_publications.py). Exact versions.
+bibtexparser==2.1.0
+pylatexenc==2.11
+PyYAML==6.0.4

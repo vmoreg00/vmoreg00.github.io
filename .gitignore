@@ -1,0 +1,14 @@
+/.quarto/
+/_site/
+/generated/
+/.claude/
+__pycache__/
+*.pyc
+.venv/
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+**/*.quarto_ipynb

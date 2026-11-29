@@ -77,3 +77,29 @@ button:focus-visible {
   padding: 0.25rem 0.5rem;
   font-size: 0.9rem;
 }
+
+// Publication list (templates/publications.ejs).
+.pub-year {
+  font-size: 1.15rem;
+  margin-top: 2rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba($body-color, 0.12);
+}
+
+.pub-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.pub-item {
+  margin-bottom: 1rem;
+}
+
+.pub-me {
+  font-weight: 700;
+}
+
+.pub-links {
+  display: block;
+  font-size: 0.9rem;
+}

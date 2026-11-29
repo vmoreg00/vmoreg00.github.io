@@ -55,8 +55,8 @@ Choose plain HTML + Python instead if strict minimalism (no Bootstrap, full cont
 
 ### Points to verify in the Quarto docs during the build
 - Whether the navbar works without Bootstrap (`theme: none`); assumed no.
-- Listing pages with custom EJS templates for publications and software.
-- `project: pre-render:` for running the bib → YAML script.
+- Listing pages with custom EJS templates: verified (1.12.3). Quarto uses lodash templates (`<%=` raw, `<%-` escaped). Listing contents in folders starting with `_` are ignored, so generated data goes to `generated/`. Listings load `list.min.js` (~ 8 KB gzip).
+- `project: pre-render:` for running the bib → YAML script: verified; a failing script stops the render.
 - Verified 1.12.3: `search: false` removes the search UI and libraries; Bootstrap CSS (~70 KB gzip per theme) and JS are still loaded. Home page ≈ 220 KB gzip in total.
 
 ## Publications pipeline

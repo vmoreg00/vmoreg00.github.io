@@ -1,0 +1,37 @@
+<%
+// Publication list. Data: generated/publications.yml, written by
+// scripts/build_publications.py (already sorted: accepted/in press first,
+// then newest year first). HTML fields (authors, title, venue) are escaped
+// by the script and output raw; other values are escaped. Quarto uses
+// lodash templates: the '=' tag is raw, the '-' tag escapes (reverse of EJS).
+const pending = items.filter(i => i.status);
+const dated = items.filter(i => !i.status);
+const years = [...new Set(dated.map(i => i.year))];
+const groups = [];
+const statuses = [...new Set(pending.map(i => i.status))];  // e.g. ["Accepted"]
+if (pending.length) groups.push({ heading: statuses.join(" and "), id: "forthcoming", items: pending });
+for (const y of years) groups.push({ heading: String(y), id: "y" + y, items: dated.filter(i => i.year === y) });
+%>
+<% for (const group of groups) { %>
+<section class="pub-group" aria-labelledby="pubs-<%- group.id %>">
+<h2 id="pubs-<%- group.id %>" class="pub-year"><%- group.heading %></h2>
+<ol class="pub-list">
+<% for (const item of group.items) { %>
+<li class="pub-item" id="<%- item.key %>">
+<span class="pub-authors"><%= item.authors %></span>
+<span class="pub-date">(<%- item.status ? item.status : item.year %>).</span>
+<span class="pub-title"><%= item.title %>.</span>
+<span class="pub-venue"><%= item.venue %>.</span>
+<% const links = [];
+   if (item.doi) links.push({ href: "https://doi.org/" + item.doi, text: "doi:" + item.doi });
+   if (item.pdf) links.push({ href: item.pdf, text: "PDF" });
+   if (item.data) links.push({ href: item.data, text: "Data" });
+   if (item.code) links.push({ href: item.code, text: "Code" });
+   if (links.length) { %>
+<span class="pub-links"><% links.forEach((l, i) => { %><% if (i) { %> · <% } %><a href="<%- l.href %>"><%- l.text %></a><% }) %></span>
+<% } %>
+</li>
+<% } %>
+</ol>
+</section>
+<% } %>

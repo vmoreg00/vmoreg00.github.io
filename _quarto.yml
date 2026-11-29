@@ -6,6 +6,9 @@
 project:
   type: website
   output-dir: _site
+  # Builds _generated/publications.yml from MyPublications.bib + publications.yml.
+  # Needs the packages in requirements.txt (see README.md).
+  pre-render: scripts/build_publications.py
   # Render only the site pages. Working files (CLAUDE.md, site-spec.md,
   # content-drafts.md, README.md, cv_latex/) must not become pages.
   render:
