@@ -1,0 +1,34 @@
+# Selection of publications shown on the website.
+# Source of the bibliographic data: MyPublications.bib (keys must match).
+# Fields:
+#   show:  true/false — whether the entry appears on the site
+#   lines: research-line tags used to link papers from the Research page
+#          (phylogenomics, introgression, popgen, aphids, galls, lipara, other)
+#   links: optional extra links (pdf, data, code); DOI is read from the .bib
+# DRAFT proposal by Claude — review every `show` value. Entries marked
+# "# CHECK" are ones where the tag or the inclusion is a guess.
+
+publications:
+  moreno26rhodafra:          {show: true,  lines: [phylogenomics, introgression]}
+  alvarez2025:               {show: true,  lines: [galls]}
+  Casiraghi03092025:         {show: true,  lines: [aphids]}
+  hoffman2024benchmark:      {show: false, lines: [other]}
+  trapote2024fitness:        {show: false, lines: [other]}
+  gallego2023changes:        {show: false, lines: [other]}
+  Casiraghi2022Tinocallis:   {show: true,  lines: [aphids]}
+  nafra2022genus:            {show: true,  lines: [aphids]}
+  nafra2022aphis:            {show: true,  lines: [aphids]}
+  alvarez2022leaf:           {show: false, lines: [other]}
+  casiraghipresence:         {show: true,  lines: [aphids]}
+  de2021perception:          {show: true,  lines: [other]}
+  martinez2021experimental:  {show: true,  lines: [galls]} 
+  manga2021elucidating:      {show: false, lines: [other]}
+  armentia2020occupational:  {show: false, lines: [other]}
+  alvarez2020microscopic:    {show: true,  lines: [galls, aphids]}
+  casiraghi2020description:  {show: true,  lines: [aphids]}
+  nafria2019species:         {show: true,  lines: [aphids]}
+  moreno2018especies:        {show: true,  lines: [aphids]}
+  martinez2018quantitative:  {show: true,  lines: [galls]}
+  moreno2018new:             {show: true,  lines: [lipara]}
+  villegas2017hombre:        {show: false, lines: [other]}   # outreach article
+  gonzalez2015nueva:         {show: true,  lines: [other]}

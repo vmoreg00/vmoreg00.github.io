@@ -1,0 +1,9 @@
+---
+title: "Research"
+description: "Research lines: phylogenomics and reticulate evolution, aphid systematics, aphid-induced galls."
+---
+
+<!-- TODO: content added in Phase 1, step 4 -->
+::: {.todo}
+Content pending (Phase 1, step 4).
+:::

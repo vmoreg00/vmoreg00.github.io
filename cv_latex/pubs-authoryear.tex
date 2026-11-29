@@ -1,0 +1,28 @@
+% When using APA6 if you need more author names to be listed
+% because you're e.g. the 12th author, add apamaxprtauth=12
+\usepackage[backend=biber,style=apa,sorting=ydnt,apamaxprtauth=5]{biblatex}
+\defbibheading{pubtype}{\cvsubsection{#1}}
+\renewcommand{\bibsetup}{\vspace*{-\baselineskip}}
+
+\usepackage{xcolor}
+\definecolor{VividPurple}{HTML}{0000b6}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=VividPurple,
+    linkcolor=VividPurple
+}
+\AtEveryBibitem{%
+  \makebox[\bibhang][l]{-}%
+  \iffieldundef{doi}{}{\clearfield{url}}%
+}
+\setlength{\bibitemsep}{0.35\baselineskip}
+\setlength{\bibhang}{1.25em}
+
+% Force Doi to be in newline and color
+\DeclareFieldFormat{doi}{%
+  %\newline % Salto de línea antes del DOI
+  \textcolor{VividPurple}{%
+    \mkbibacro{DOI}\addcolon\space
+    \href{https://doi.org/#1}{#1}%
+  }%
+}

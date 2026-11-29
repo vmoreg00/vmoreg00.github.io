@@ -1,0 +1,9 @@
+---
+title: "CV"
+description: "Curriculum vitae of Víctor Moreno-González."
+---
+
+<!-- TODO: content added in a later step -->
+::: {.todo}
+Content pending (a later step).
+:::

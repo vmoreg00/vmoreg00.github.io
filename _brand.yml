@@ -1,0 +1,18 @@
+# Site colors, light and dark mode. Read automatically by Quarto
+# (https://quarto.org/docs/authoring/brand.html).
+# Contrast checked against WCAG AA (>= 4.5:1 for normal text):
+#   light: text #1f1f1f on #ffffff = 16.5:1; accent #0b6b6b = 6.3:1; muted #5c5c5c = 6.7:1
+#   dark:  text #e4e6e7 on #16191b = 14.1:1; accent #5cc8bd = 8.8:1; muted #a3a9ad = 7.4:1
+color:
+  foreground:
+    light: "#1f1f1f"
+    dark: "#e4e6e7"
+  background:
+    light: "#ffffff"
+    dark: "#16191b"
+  primary:
+    light: "#0b6b6b"
+    dark: "#5cc8bd"
+  secondary:
+    light: "#5c5c5c"
+    dark: "#a3a9ad"

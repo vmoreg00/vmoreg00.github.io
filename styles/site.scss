@@ -1,0 +1,79 @@
+// Layout and typography rules shared by the light and dark themes.
+// Colors are defined in _quarto.yml (`brand:`); use Bootstrap variables
+// ($primary, $body-color, $secondary, ...) here, never literal colors.
+
+/*-- scss:defaults --*/
+
+// System font stack: no web fonts, no external requests.
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto,
+  "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$font-size-root: 17px;
+$line-height-base: 1.6;
+$headings-font-weight: 600;
+
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+$navbar-padding-y: 0.75rem;
+
+/*-- scss:rules --*/
+
+// Navbar: plain bar with a thin bottom rule, same background as the page.
+.navbar {
+  background-color: $body-bg !important;
+  border-bottom: 1px solid rgba($body-color, 0.12);
+  box-shadow: none;
+}
+
+.navbar .navbar-title {
+  font-weight: 600;
+  color: $body-color;
+}
+
+.navbar .nav-link {
+  color: $body-color;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: $primary;
+}
+
+// Content headings.
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+}
+
+.title {
+  font-weight: 600;
+}
+
+// Footer: muted, separated by a thin rule.
+.nav-footer {
+  border-top: 1px solid rgba($body-color, 0.12);
+  font-size: 0.9rem;
+}
+
+.nav-footer a {
+  color: $secondary;
+}
+
+.nav-footer a:hover {
+  color: $primary;
+}
+
+// Visible focus indicator for keyboard navigation.
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+// Content placeholders (TODO markers) must be visible on the page.
+.todo {
+  border: 1px dashed $secondary;
+  color: $secondary;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.9rem;
+}

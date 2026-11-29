@@ -1,0 +1,418 @@
+%% =====================================================================
+%% Extended master CV — Víctor Moreno-González
+%% Built 2026-11-29 by merging 00_Curriculum_Vitae/CV_victor.tex with the
+%% six application CVs (01 Senckenberg, 02 WSU, 03 Edinburgh, 04 Olomouc,
+%% 05 Göttingen, 06 MPI Leipzig). Facts follow CONTEXTO_CANDIDATURAS_CLAUDE.md
+%% (28-nov-2026) where the application CVs differ.
+%% This is the long reference version: application CVs are cut down from it.
+%%
+%% Bibliography: ../MyPublications.bib (shared with the website; do not edit
+%% for CV purposes) + cv-extra.bib (congress talks only used here).
+%% Selection is done with biblatex categories, so no keywords are needed in
+%% the .bib files.
+%%
+%% Compile from this folder:
+%%   latexmk -pdf -outdir=build CV_Victor_Moreno-Gonzalez_master.tex
+%%
+%% Lines marked "% CHECK" need confirmation by Víctor.
+%% =====================================================================
+
+\documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
+\geometry{left=1.25cm,right=1.25cm,top=1.5cm,bottom=1.5cm,columnsep=1.2cm}
+\usepackage{paracol}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\ifxetexorluatex
+  \setmainfont{Lato}
+\else
+  \usepackage[default]{lato}
+\fi
+\definecolor{VividPurple}{HTML}{0000b6}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{333333}
+\colorlet{heading}{VividPurple}
+\colorlet{headingrule}{VividPurple}
+\colorlet{accent}{VividPurple}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+\input{pubs-authoryear}
+\addbibresource{../MyPublications.bib}
+\addbibresource{cv-extra.bib}
+\DeclareBibliographyCategory{selected}
+\DeclareBibliographyCategory{otherpubs}
+
+\begin{document}
+\name{Víctor Moreno-González, PhD}
+\tagline{Evolutionary Genomics \textbar{} Phylogenomics \textbar{} Bioinformatics}
+\personalinfo{%
+  \email{moreno95victor@gmail.com}
+  \phone{+49 (0)170 6975388}\newline
+  % \phone{+34 660 732 133}  % use for positions outside Germany
+  \location{Dresden, Germany}
+  \github{vmoreg00}
+  \orcid{0000-0003-0094-1559}
+  % \homepage{vmoreg00.github.io}  % CHECK: enable once the website is online
+}
+\makecvheader
+\AtBeginEnvironment{itemize}{\small}
+\columnratio{0.55}
+
+\begin{paracol}{2}
+%% ---------------------------------------------------------------------
+\cvsection{Research Profile}
+Evolutionary biologist and bioinformatician (PhD 2024; MSc in Bioinformatics)
+with a background in insect systematics. I study phylogenetic relationships,
+gene flow and the evolutionary and biogeographic history of lineages in
+non-model insects, using genomic data from fresh tissue and historical museum
+specimens. I build reproducible HPC workflows in Bash, R and Python for read
+processing, historical-DNA damage assessment, variant calling, phylogenomics,
+tests of introgression against incomplete lineage sorting and
+population-genomic scans. My background also includes aphid taxonomy, bacterial
+genomics, university teaching and student supervision.
+
+%% ---------------------------------------------------------------------
+\cvsection{Research Experience}
+\cvevent{Postdoctoral Researcher \textbar{} Bioinformatician}
+        {Senckenberg Gesellschaft für Naturforschung}
+        {May 2025 -- October 2026}{Dresden, Germany}
+\begin{itemize}
+\item Phylogenomics and reticulate evolution of \emph{Hyles} and
+      \emph{Rhodafra} (Sphingidae) from fresh and historical museum DNA;
+      first-author article accepted in \emph{Genome Biology and Evolution}.
+\item Reproducible Bash, R and Python workflows on a SLURM cluster: read
+      quality control and trimming, historical-DNA damage assessment
+      (mapDamage2), mapping, variant calling, nuclear and mitochondrial
+      phylogenies, and species-tree inference.
+\item Tested introgression against incomplete lineage sorting with Dsuite,
+      HyDe, QuIBL, TWISST and \texttt{genomics\_general}; historical
+      biogeography with BioGeoBEARS, including island-endemic lineages from
+      Hawaii.
+\item QTL mapping in \emph{Hyles} backcross experiments; selective sweeps in
+      the parental populations (unpublished).
+\item Phylogenomics of Saturniidae from historical DNA.
+\item Organised the raw Illumina data of 300+ samples, making them
+      searchable and accessible.
+\item Recovery of bacterial genomes from unmapped reads of \emph{Hyles
+      euphorbiae} whole-genome data (metagenomic co-assembly, binning and
+      CheckM with SqueezeMeta); follow-up study ongoing.
+\item Ongoing collaboration: comparative genomics of chemoreceptor genes in
+      \emph{Hyles}, including genome annotation with Liftoff.
+\end{itemize}
+\smallskip
+\textbf{Open code:}\\
+\href{https://github.com/vmoreg00/Rhodafra_Hyles_phylogenomics}{github.com/vmoreg00/Rhodafra\_Hyles\_phylogenomics}
+
+\vspace{1.5em}
+
+\cvevent{Bioinformatician \textbar{} Co-founder}{BioDatev}
+        {September 2021 -- May 2025}{}
+\begin{itemize}
+\item Supervised and advised on biostatistics and bioinformatics projects
+      for clients.
+\item Assembly and annotation of bacterial genomes in several client
+      projects (minimap2/miniasm, Prokka) and bacterial phylogenies.
+      % CHECK: the MPI Leipzig CV also lists SPAdes, QUAST and BUSCO; they are
+      % not in the confirmed tool list. Add them only if confirmed.
+\item Transcriptomic and microbiome analyses for client projects, including
+      a meta-analysis of microbial diversity (unpublished).
+\item Developed internal software and administered SQL databases.
+\end{itemize}
+
+\vspace{1.5em}
+
+\cvevent{Lecturer \& Researcher \textbar{} Zoology}{University of León}
+        {January 2019 -- April 2023}{León, Spain}
+\begin{itemize}
+\item Aphid systematics (Hemiptera: Aphididae), including descriptions of
+      new species and of sexual morphs; COI-based phylogenetic analyses in
+      taxonomic studies.
+\item Morphology, histology and ecology of aphid galls: study of
+      histological preparations under light and electron microscopy;
+      physiological analyses of gall tissue (starch, phenolics, amino
+      acids); whole-mount preparations of aphids.
+\item Statistical analysis of ecological, morphological and histological
+      data.
+\item Taught undergraduate and Master's courses; co-supervised five
+      Bachelor's theses.
+\end{itemize}
+
+\switchcolumn
+%% ---------------------------------------------------------------------
+\cvsection{Core Methods}
+\cvtag{Phylogenomics}
+\cvtag{Introgression vs.\ ILS}\\
+\cvtag{Historical DNA}
+\cvtag{Mito-nuclear discordance}\\
+\cvtag{Coalescent species trees}
+\cvtag{Historical biogeography}\\
+\cvtag{Population genomics}
+\cvtag{Selective sweeps}\\
+\cvtag{Genome scans (F\textsubscript{ST}, d\textsubscript{XY}, $\pi$)}\\
+\cvtag{QTL mapping}
+\cvtag{GWAS}
+\cvtag{RADseq}\\
+\cvtag{Bacterial genome assembly \& annotation}\\
+\cvtag{Metagenomic binning}
+\cvtag{Metabarcoding}\\
+\cvtag{Insect taxonomy}
+\cvtag{Non-model organisms}\\
+\cvtag{Reproducible HPC workflows}
+
+\vspace{1em}
+
+\cvsection{Tools}
+\cvtag{fastp}
+\cvtag{FastQC/MultiQC}
+\cvtag{SeqKit}
+\cvtag{mapDamage2}\\
+\cvtag{BWA}
+\cvtag{Bowtie2}
+\cvtag{SAMtools}
+\cvtag{BCFtools}\\
+\cvtag{VCFtools}
+\cvtag{FreeBayes}
+\cvtag{IQ-TREE}
+\cvtag{RAxML-NG}\\
+\cvtag{MrBayes}
+\cvtag{ASTRAL}
+\cvtag{SVDquartets}
+\cvtag{SNAPPER/BEAST}\\
+\cvtag{Dsuite}
+\cvtag{HyDe}
+\cvtag{QuIBL}
+\cvtag{TWISST}\\
+\cvtag{genomics\_general}
+\cvtag{BioGeoBEARS}
+\cvtag{R/qtl}
+\cvtag{PLINK}\\
+\cvtag{minimap2/miniasm}
+\cvtag{Prokka}
+\cvtag{SqueezeMeta}\\
+\cvtag{Liftoff}
+\cvtag{QIIME 2}
+\cvtag{SLURM}
+
+\vspace{1em}
+
+\cvsection{Programming}
+\cvskill{R}{5}
+\cvskill{Bash}{5}
+\cvskill{Python}{4}
+\cvskill{SQL}{4}
+\cvskill{\LaTeX}{5}
+\cvskill{ArcGIS}{3}
+\smallskip
+{\small Currently learning Nextflow.}
+
+\vspace{1em}
+
+\cvsection{Languages}
+\cvskill{Spanish}{5}
+\cvskill{English}{4}
+\cvskill{Catalan}{3}
+\cvskill{German}{1.5}
+
+\end{paracol}
+
+\begin{paracol}{2}
+%% ---------------------------------------------------------------------
+\cvsection{Education}
+\cvevent{Ph.D.\ in Applied \& Functional Ecology (\emph{cum laude})\\
+         \normalsize Adaptive significance of galls induced by aphids of
+         tribes \mbox{Fordini} and Pemphigini}
+        {University of León}{October 2019 -- January 2024}{}
+
+\cvevent{M.S.\ in Bioinformatics (90 ECTS)\\
+         \normalsize \textbf{Master's thesis}: Evolutionary genomics of the
+         \mbox{\emph{Culex pipiens}} L., 1758 complex (Diptera: Culicidae)}
+        {University of Valencia}{September 2017 -- July 2019}{}
+
+\cvevent{B.S.\ in Biology (240 ECTS)\\
+         \normalsize \textbf{Bachelor's thesis}: Multidisciplinary studies of
+         the \mbox{gallicolous} stage and the galls of
+         \emph{Geoica utricularia} (Passerini, 1856)\\(Hemiptera: Aphididae)}
+        {University of León}{September 2013 -- July 2017}{}
+
+%% ---------------------------------------------------------------------
+\cvsection{Teaching}
+\cvevent{Fundamental Zoology}{BSc Biology, University of León}{2nd year}{}
+\cvevent{Advanced and Applied Zoology}{BSc Biology, University of León}{3rd year}{}
+\cvevent{Entomology}{BSc Biology, University of León}{4th year}{}
+\cvevent{Ethology}{BSc Biology, University of León}{4th year}{}
+\cvevent{Study and identification of zoological diversity}
+        {MSc Advanced Studies in Flora and Fauna, University of León}{1st year}{}
+\cvevent{Zoological and botanical taxonomy, phylogenetic foundations}
+        {MSc Advanced Studies in Flora and Fauna, University of León}{1st year}{}
+
+%% ---------------------------------------------------------------------
+\cvsection{Supervision}
+\cvevent{Study of macroinvertebrate communities of the rocky intertidal zone
+         of Bañugues (Asturias, Spain)}
+        {BSc thesis, Biology, University of León (co-supervisor)}{2022/2023}{}
+\cvevent{Amphipods of the rocky intertidal zone of Bañugues beach
+         (Asturias, Spain)}
+        {BSc thesis, Biology, University of León (co-supervisor)}{2021/2022}{}
+\cvevent{Study of Polychaeta communities in the rocky intertidal zone of
+         Bañugues (Asturias)}
+        {BSc thesis, Biology, University of León (co-supervisor)}{2020/2021}{}
+\cvevent{Amphipods of the rocky intertidal zone of Bañugues (Asturias)}
+        {BSc thesis, Biology, University of León (co-supervisor)}{2019/2020}{}
+\cvevent{Galls induced by aphids}
+        {BSc thesis, Biology, University of León (co-supervisor)}{2018/2019}{}
+\cvevent{Research-project supervision}
+        {Excellence and Research High School}{2020, 2022}{}
+\cvevent{Workshop delivery}
+        {Excellence and Research High School}{2019 -- 2023}{}
+
+\switchcolumn
+%% ---------------------------------------------------------------------
+\cvsection{Grants \& Awards}
+\cvevent{Grant for pre-doctoral recruitment for\\University Staff Training (FPU)}
+        {Spanish Ministry of Science and Education}{2019}{}
+\cvevent{Grant for pre-doctoral recruitment}{University of León}{2019}{}
+\cvevent{End-of-Degree Extraordinary Award}{Best academic record, University of León}{2017}{}
+\cvevent{Gadea Biopharma S.L.\ End-of-Degree Award}{Best academic record}{2017}{}
+\cvevent{Collaboration grant, Zootaxonomía research group}{University of León}{2016}{}
+\begin{itemize}
+\item Linked to: \emph{Aphid fauna native to southern South America}.
+\end{itemize}
+
+%% ---------------------------------------------------------------------
+\cvsection{Other Experience}
+\cvevent{Organising committee member, XIII Iberian Congress of Myrmecology
+         (Taxomara 2018)}
+        {Asociación Ibérica de Mirmecología}{July 2018}{León, Spain}
+\cvevent{Summer internships, Zootaxonomía research group}
+        {University of León}{2015 -- 2017}{}
+\begin{itemize}
+\item 2017: Taxonomy and bionomics of aphids of South America.
+\item 2016: Characterization and extension of aggressive mimicry in aphids
+      of the genus \emph{Paracletus} (Hemiptera: Aphididae).
+\item 2015: Impact of agricultural intensification on biodiversity.
+      Implications for sustainable agricultural management.
+\end{itemize}
+
+%% ---------------------------------------------------------------------
+\cvsection{Referees}
+\begin{itemize}
+   \item[] \textbf{Dr. Anna K. Hundsdörfer} \\
+           Senckenberg Natural History Collections Dresden \\
+           \faPhone +49 (0) 351-7958414437 \\
+           \email{anna.hundsdoerfer@senckenberg.de} \\
+    \vspace{.5em}
+   \item[] \textbf{Prof. Dr. Antonio E. Encina-García} \\
+           University of León \\
+           \faPhone +34 987 29 35 97 \\
+           \email{a.encina@unileon.es} \\
+    \vspace{.5em}
+   \item[] \textbf{Prof. Dr. Juan Manuel Nieto Nafría} \\
+           University of León \\
+           \email{jmnien@unileon.es} \\
+    \vspace{.5em}
+   \item[] \textbf{Dr. Claudia Pätzold} \\
+           Postdoc, Senckenberg Society for Nature Research \\
+           \email{claudia.paetzold@senckenberg.de}
+\end{itemize}
+
+\end{paracol}
+
+%% ---------------------------------------------------------------------
+%% PUBLICATIONS
+%% Selected = default selection of the recent application CVs.
+%% otherpubs = outside the research profile (NORMAS.md, rule 24).
+%% ---------------------------------------------------------------------
+\cvsection{Publications}
+\justifying
+\addtocategory{selected}{moreno26rhodafra,
+  gallego2023changes,
+  de2021perception,
+  alvarez2025,
+  Casiraghi03092025,
+  nafra2022genus,
+  nafra2022aphis,
+  smbe2026,
+  iberico2025,
+  iberico2023taxonomist,
+  iberico2019culex}
+\addtocategory{otherpubs}{hoffman2024benchmark,
+  trapote2024fitness,
+  armentia2020occupational,
+  villegas2017hombre,
+  gonzalez2015nueva}
+\nocite{*}
+\printbibliography[category=selected,notkeyword=congress,heading=pubtype,
+                   title={Selected publications}]
+\printbibliography[notcategory=selected,notcategory=otherpubs,
+                   notkeyword=congress,heading=pubtype,
+                   title={Other publications}]
+\printbibliography[category=otherpubs,heading=pubtype,
+                   title={Other co-authored publications}]
+
+\pagebreak
+\cvsection{Conference Contributions}
+\printbibliography[category=selected,keyword=congress,heading=pubtype,
+                   title={Selected}]
+\printbibliography[notcategory=selected,keyword=congress,heading=pubtype,
+                   title={Other}]
+% CHECK: the old master had this entry commented out; add it to the .bib
+% only if it took place:
+% Moreno-González, V. et al. Disentangling ancient admixture and incomplete
+% lineage sorting using DNA from museum specimens, a case study in Sphingidae
+% (Lepidoptera). 11th Dresden Meeting on Insect Phylogeny; Poster, Dresden, 2026.
+
+%% ---------------------------------------------------------------------
+%% COURSES
+%% ---------------------------------------------------------------------
+\pagebreak
+\raggedright
+\cvsection{Courses}
+\columnratio{0.5}
+\begin{paracol}{2}
+\cvevent{Practical course on metagenomics and microbial diversity using
+         supercomputing (4th edition)}{}{}{SCAYLE}
+         % CHECK: year and hours, from the certificate
+\cvevent{What is supercomputation and how to use it? (2 h)}{}{2022}{University of León}
+\cvevent{Preparation of systematic reviews in biological and social health
+         sciences (10 h)}{}{2022}{University of León}
+\cvevent{Deep Learning applied to research (5 h)}{}{2021}{FGULEM}
+\cvevent{Introduction to Kaleidoscope for Birds and Land Animals (2 h)}{}{2021}{Wildlife Acoustics}
+\cvevent{Introduction to the use of OpenCAYLE (3 h)}{}{2021}{SCAYLE}
+\cvevent{Moderation and Mediation Analysis (3 h)}{}{2020}{University of León}
+\cvevent{Strategies to enhance the visibility of scientific production (4 h)}{}{2020}{University of León}
+\cvevent{Introduction to SQL (4 h)}{}{2020}{DataCamp}
+\cvevent{Machine Learning for Everyone (4 h)}{}{2020}{DataCamp}
+\cvevent{Intermediate Python (4 h)}{}{2020}{DataCamp}
+\cvevent{Scientific language and linguistic correction for research papers (10 h)}{}{2020}{University of León}
+\cvevent{Licenses for the use of scientific information (1 h)}{}{2020}{University of León}
+\switchcolumn
+\cvevent{Reproducibility and replicability in research results (4 h)}{}{2019}{University of León}
+\cvevent{Professional layout with \LaTeX{} (8 h)}{}{2019}{University of León}
+\cvevent{Multidimensional analysis with SPSS (12 h)}{}{2019}{University of León}
+\cvevent{Association and hypothesis testing with SPSS (12 h)}{}{2019}{University of León}
+\cvevent{Introduction to statistical analysis with SPSS (9 h)}{}{2017}{University of León}
+\cvevent{Introduction to programming. Discover the language of the digital age (30 h)}{}{2016}{University of León}
+\cvevent{Bibliographic managers: Mendeley (6 h)}{}{2016}{University of León}
+\cvevent{Occupational Risk Prevention Course (10 h)}{}{2015}{University of León}
+\cvevent{Advanced course in Geographical Information Systems (37.5 h)}{}{2015}{University of León}
+\cvevent{Basic course in Geographical Information Systems (37.5 h)}{}{2015}{University of León}
+\end{paracol}
+
+%% ---------------------------------------------------------------------
+%% Sections of the 2024 master not used in recent CVs. Kept for reference.
+%% ---------------------------------------------------------------------
+% \cvsection{Life Philosophy}
+% \begin{quote}
+% ``Nothing in Biology Makes Sense Except in the Light of Evolution.'' (Dobzhansky, 1973)
+% \end{quote}
+% \cvsection{Most Proud of}
+% \cvachievement{\faHeart}{Persistence}{even in the hard moments I do not give up}
+% \cvachievement{\faHandsHelping}{Collaborate with other researchers}
+%               {and contribute with my experience to help in science}
+% \cvachievement{\faPeopleCarry}{Teaching}{inspire students and transmit my knowledge and passion}
+% \cvsection{Strengths}
+% \cvtag{Hard-working} \cvtag{Empathic} \cvtag{Committed}
+% \cvtag{Patient} \cvtag{Problem solver} \cvtag{Self-taught}
+
+\end{document}

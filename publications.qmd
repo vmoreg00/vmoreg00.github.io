@@ -1,0 +1,9 @@
+---
+title: "Publications"
+description: "Selected publications of Víctor Moreno-González."
+---
+
+<!-- TODO: content added in Phase 1, step 2 -->
+::: {.todo}
+Content pending (Phase 1, step 2).
+:::

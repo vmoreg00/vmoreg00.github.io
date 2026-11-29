@@ -1,0 +1,9 @@
+---
+title: "Víctor Moreno-González"
+description: "Evolutionary biologist and bioinformatician working on the phylogenomics and evolutionary history of non-model insects."
+---
+
+<!-- TODO: portrait, bio, research cards and link row added in step 4 -->
+::: {.todo}
+Content pending (Phase 1, step 4).
+:::

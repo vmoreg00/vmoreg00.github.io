@@ -1,0 +1,85 @@
+# Single configuration file for the site.
+# Edit names, links and navigation here (colors: _brand.yml); templates and pages read
+# these values (pages via {{< meta person.* >}}). Values are defined once in
+# `person:` and reused below through YAML anchors (&name / *name).
+
+project:
+  type: website
+  output-dir: _site
+  # Render only the site pages. Working files (CLAUDE.md, site-spec.md,
+  # content-drafts.md, README.md, cv_latex/) must not become pages.
+  render:
+    - index.qmd
+    - research.qmd
+    - publications.qmd
+    - software.qmd
+    - cv.qmd
+
+# Fails the build with any other Quarto version. Keep in sync with
+# the workflow file and README.md.
+quarto-required: "1.12.3"
+
+# ---------------------------------------------------------------------------
+# Personal values, available in pages as {{< meta person.<key> >}}
+# ---------------------------------------------------------------------------
+person:
+  name: &name "Víctor Moreno-González"
+  email: "moreno95victor@gmail.com"
+  github: &github "https://github.com/vmoreg00"
+  orcid: &orcid "https://orcid.org/0000-0003-0094-1559"
+  scholar: &scholar "https://scholar.google.es/citations?user=Rnpt8PUAAAAJ"
+  portrait: &portrait "portrait.jpeg"
+  descriptor: &descriptor "Evolutionary biologist and bioinformatician working on the phylogenomics and evolutionary history of non-model insects."
+
+website:
+  title: *name
+  description: *descriptor
+  site-url: "https://vmoreg00.github.io"
+  image: *portrait
+  search: false
+  reader-mode: false
+  page-navigation: false
+  back-to-top-navigation: false
+  bread-crumbs: false
+  open-graph: true
+  navbar:
+    title: *name
+    background: light
+    left: []
+    right:
+      - text: Research
+        href: research.qmd
+      - text: Publications
+        href: publications.qmd
+      - text: Software
+        href: software.qmd
+      - text: CV
+        href: cv.qmd
+  page-footer:
+    center:
+      - text: GitHub
+        href: *github
+      - text: ORCID
+        href: *orcid
+      - text: Google Scholar
+        href: *scholar
+      - text: Email
+        href: "mailto:moreno95victor@gmail.com"  # keep in sync with person.email
+
+format:
+  html:
+    theme:
+      light: [default, brand, styles/site.scss]
+      dark: [default, brand, styles/site.scss]
+    respect-user-color-scheme: true
+    lang: en
+    toc: false
+    anchor-sections: false
+    smooth-scroll: false
+    code-copy: false
+    link-external-icon: false
+    link-external-newwindow: false
+    citations-hover: false
+    footnotes-hover: false
+    email-obfuscation: none
+    page-layout: article
