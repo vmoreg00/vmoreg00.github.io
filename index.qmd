@@ -10,7 +10,7 @@ description: "Evolutionary biologist and bioinformatician working on the phyloge
 I study how insect lineages diverge, exchange genes and spread across landscapes, using genomic data from fresh tissue and historical museum specimens. My recent work addresses the hawkmoth genera *Hyles* and *Rhodafra* (Sphingidae), where I test whether discordance among gene trees reflects hybridization or incomplete lineage sorting. I trained as a zoologist and entomologist at the University of León (PhD 2024), working on aphid taxonomy and aphid-induced galls, and hold an MSc in Bioinformatics from the University of Valencia. I am also a member of the BioDatev team, which provides biostatistics, bioinformatics and consulting services.
 
 ::: {.home-links}
-[GitHub]({{< meta person.github >}}) · [ORCID]({{< meta person.orcid >}}) · [Google Scholar]({{< meta person.scholar >}}) · [Email](mailto:{{< meta person.email >}})
+{{< social-links >}}
 :::
 ::::
 ::::::
@@ -19,20 +19,32 @@ I study how insect lineages diverge, exchange genes and spread across landscapes
 
 :::: {.home-cards}
 ::: {.home-card}
-### [Phylogenomics and reticulate evolution](research.qmd#phylogenomics)
+[Current work]{.home-card-tag}
+
+### [Phylogenomics and reticulate evolution](research.qmd#phylogenomics){.stretched-link}
 
 Hybridization and lineage sorting in hawkmoths, using historical DNA from museum specimens.
+
+[Read more]{.home-card-more aria-hidden="true"}
 :::
 
 ::: {.home-card}
-### [Aphid systematics](research.qmd#aphid-systematics)
+[Earlier work]{.home-card-tag}
+
+### [Aphid systematics](research.qmd#aphid-systematics){.stretched-link}
 
 Species descriptions, morphs and distribution of aphids from the Iberian Peninsula and southern South America.
+
+[Read more]{.home-card-more aria-hidden="true"}
 :::
 
 ::: {.home-card}
-### [Aphid-induced galls](research.qmd#galls)
+[Earlier work]{.home-card-tag}
+
+### [Aphid-induced galls](research.qmd#galls){.stretched-link}
 
 Structure, physiology and adaptive significance of galls induced by aphids of the tribes Fordini and Pemphigini.
+
+[Read more]{.home-card-more aria-hidden="true"}
 :::
 ::::

@@ -17,7 +17,7 @@ How these entries currently display on the Publications page:
 
 ## Content
 
-- [ ] `software.yml`: main language of Rhodafra-hyles and mosquito.
+- [ ] `code.yml`: main language of Rhodafra-hyles and mosquito.
 
 - [ ] Specimen photos for the Research page (placeholders until then):
       *Hyles*/*Rhodafra* specimen, slide-mounted aphid, aphid gall.

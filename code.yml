@@ -1,4 +1,4 @@
-# Repositories listed on the Software page (templates/software.ejs).
+# Repositories listed on the Code page (templates/code.ejs).
 # Fields:
 #   name:        display name
 #   url:         repository URL (https); the CI link check fails on dead links

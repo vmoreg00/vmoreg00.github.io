@@ -56,6 +56,8 @@ STATUS_WORDS = {"accepted": "Accepted", "in press": "In press"}
 LINK_KINDS = ("pdf", "data", "code")  # extra links allowed in publications.yml
 SELECTION_ENTRY_FIELDS = {"show", "lines", "links"}
 PRESENTATION_ENTRY_FIELDS = {"lines"}
+SHORT_AUTHORS_MAX = 5   # Nature style: list all authors up to this number
+SHORT_AUTHORS_KEEP = 3  # otherwise keep this many (plus the site owner) + et al.
 PRESENTATION_REQUIRED = ("author", "title", "titleaddon", "eventtitle", "venue", "date")
 
 # LaTeX accent command -> Unicode combining character.
@@ -182,7 +184,7 @@ def format_author(raw: str, context: str) -> tuple[str, bool]:
     return formatted, is_me
 
 
-def format_author_list(value: str, key: str, require_me: bool) -> str:
+def parse_authors(value: str, key: str, require_me: bool) -> list[tuple[str, bool]]:
     authors = [format_author(a, f"{key}.author") for a in split_authors(value)]
     if not authors:
         raise InputError(f"{key}: empty author field")
@@ -190,8 +192,34 @@ def format_author_list(value: str, key: str, require_me: bool) -> str:
     if require_me and n_me != 1:
         raise InputError(
             f"{key}: expected the site owner's name in \\textbf{{}} in exactly one author, found {n_me}")
-    parts = [f'<span class="pub-me">{name}</span>' if is_me else name for name, is_me in authors]
-    return ", ".join(parts)
+    return authors
+
+
+def _author_html(name: str, is_me: bool) -> str:
+    return f'<span class="pub-me">{name}</span>' if is_me else name
+
+
+def format_author_list(value: str, key: str, require_me: bool) -> str:
+    """Full list: 'A, B, C'."""
+    return ", ".join(_author_html(n, me) for n, me in parse_authors(value, key, require_me))
+
+
+def format_author_list_short(value: str, key: str) -> str:
+    """Nature-style short list.
+
+    Up to SHORT_AUTHORS_MAX authors: 'A, B & C'. More: the first
+    SHORT_AUTHORS_KEEP authors, then the site owner if not among them, then 'et al.'.
+    """
+    authors = [(n, me) for n, me in parse_authors(value, key, require_me=True) if n != "et al."]
+    truncated = len(authors) > SHORT_AUTHORS_MAX or len(authors) < len(split_authors(value))
+    if not truncated:
+        names = [_author_html(n, me) for n, me in authors]
+        return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " & " + names[-1]
+    kept = authors[:SHORT_AUTHORS_KEEP]
+    names = [_author_html(n, me) for n, me in kept]
+    if not any(me for _, me in kept):
+        names.append("\u2026 " + _author_html(*next(a for a in authors if a[1])))
+    return ", ".join(names) + " et al."
 
 
 # --------------------------------------------------------------------------
@@ -239,6 +267,35 @@ def format_venue(fields: dict[str, str], entry_type: str, key: str) -> str:
     if publisher:
         venue += f". {publisher}"
     return venue
+
+
+def format_venue_short(fields: dict[str, str], entry_type: str, key: str,
+                       year: int | None, status: str | None) -> str:
+    """Nature style: '<em>Journal</em> <strong>12</strong>, 1–10 (2024)'."""
+    def get(name: str) -> str:
+        val = fields.get(name, "").strip()
+        return latex_to_html(val, f"{key}.{name}") if val else ""
+
+    pages = re.sub(r"^(\w+)-(\w+)$", "\\1\u2013\\2", get("pages"))
+    when = f"({year})" if year else f"({status.lower()})"
+    if entry_type == "article":
+        venue = f"<em>{get('journal')}</em>"
+        if get("volume"):
+            venue += f" <strong>{get('volume')}</strong>"
+        if pages:
+            venue += f", {pages}"
+        return f"{venue} {when}"
+    # inbook: in <em>Book</em> (eds A & B) pages (Publisher, year)
+    venue = f"in <em>{get('booktitle')}</em>"
+    editors = fields.get("editor", "").strip()
+    if editors:
+        eds = [n for n, _ in parse_authors(editors, key, require_me=False)]
+        venue += " (eds " + (eds[0] if len(eds) == 1 else ", ".join(eds[:-1]) + " & " + eds[-1]) + ")"
+    if pages:
+        venue += f" {pages}"
+    publisher = get("publisher")
+    inner = f"{publisher}, {year or status.lower()}" if publisher else str(year or status.lower())
+    return f"{venue} ({inner})"
 
 
 def validate_url(url: object, where: str) -> str:
@@ -330,6 +387,8 @@ def build_item(entry, opts: dict) -> dict:
         "authors": format_author_list(fields["author"], key, require_me=True),
         "title": title,
         "venue": format_venue(fields, entry.entry_type, key),
+        "authors_short": format_author_list_short(fields["author"], key),
+        "venue_short": format_venue_short(fields, entry.entry_type, key, year, status),
         "doi": doi or None,
         "lines": list(opts["lines"]),
     }
@@ -351,6 +410,7 @@ def build_presentation(entry, opts: dict) -> dict:
         "key": key,
         "year": int(date),
         "authors": format_author_list(fields["author"], key, require_me=True),
+        "authors_short": format_author_list_short(fields["author"], key),
         "title": latex_to_html(fields["title"], f"{key}.title").rstrip(" ."),
         "kind": latex_to_html(fields["titleaddon"], f"{key}.titleaddon"),
         "event": latex_to_html(fields["eventtitle"], f"{key}.eventtitle"),

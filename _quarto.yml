@@ -15,7 +15,7 @@ project:
     - index.qmd
     - research.qmd
     - publications.qmd
-    - software.qmd
+    - code.qmd
     - cv.qmd
 
 # Fails the build with any other Quarto version. Keep in sync with
@@ -28,9 +28,9 @@ quarto-required: "1.12.3"
 person:
   name: &name "Víctor Moreno-González"
   email: "moreno95victor@gmail.com"
-  github: &github "https://github.com/vmoreg00"
-  orcid: &orcid "https://orcid.org/0000-0003-0094-1559"
-  scholar: &scholar "https://scholar.google.es/citations?user=Rnpt8PUAAAAJ"
+  github: "https://github.com/vmoreg00"
+  orcid: "https://orcid.org/0000-0003-0094-1559"
+  scholar: "https://scholar.google.es/citations?user=Rnpt8PUAAAAJ"
   portrait: &portrait "portrait.jpeg"
   descriptor: &descriptor "Evolutionary biologist and bioinformatician working on the phylogenomics and evolutionary history of non-model insects."
 
@@ -50,27 +50,23 @@ website:
     background: light
     left: []
     right:
+      - text: Home
+        href: index.qmd
       - text: Research
         href: research.qmd
       - text: Publications
         href: publications.qmd
-      - text: Software
-        href: software.qmd
+      - text: Code
+        href: code.qmd
       - text: CV
         href: cv.qmd
+  # Footer buttons are built from `person:` by shortcodes/social-links.lua.
   page-footer:
-    center:
-      - text: GitHub
-        href: *github
-      - text: ORCID
-        href: *orcid
-      - text: Google Scholar
-        href: *scholar
-      - text: Email
-        href: "mailto:moreno95victor@gmail.com"  # keep in sync with person.email
+    center: "{{< social-links compact=true >}}"
 
 shortcodes:
   - shortcodes/figure-placeholder.lua
+  - shortcodes/social-links.lua
 
 format:
   html:

@@ -1,5 +1,6 @@
 <%
-// Compact publication list for the Research page (no year headings).
+// Compact, Nature-style publication list for the Research page:
+// Authors. Title. Journal vol, pages (year). The title links to the DOI.
 // Data: generated/publications.yml (scripts/build_publications.py), filtered by
 // the listing's `include:`. HTML fields are escaped by the script and output
 // raw; other values are escaped. Quarto uses lodash templates: the '=' tag is
@@ -8,11 +9,9 @@
 <ul class="pub-list pub-compact">
 <% for (const item of items) { %>
 <li class="pub-item">
-<span class="pub-authors"><%= item.authors %></span>
-<span class="pub-date">(<%- item.status ? item.status : item.year %>).</span>
-<span class="pub-title"><%= item.title %>.</span>
-<span class="pub-venue"><%= item.venue %>.</span>
-<% if (item.doi) { %><span class="pub-links"><a href="https://doi.org/<%- item.doi %>">doi:<%- item.doi %></a></span><% } %>
+<span class="pub-authors"><%= item.authors_short %>.</span>
+<% if (item.doi) { %><a class="pub-title" href="https://doi.org/<%- item.doi %>"><%= item.title %></a>.<% } else { %><span class="pub-title"><%= item.title %>.</span><% } %>
+<span class="pub-venue"><%= item.venue_short %>.</span>
 </li>
 <% } %>
 </ul>

@@ -4,14 +4,14 @@ Status: structure and style agreed 2026-11-28. Generator: Quarto, confirmed 2026
 
 ## Structure
 
-Navigation: Home · Research · Publications · Software · CV
+Navigation: Home · Research · Publications · Code · CV
 
 | Path | Content | Source |
 |---|---|---|
 | `/` | Name, one-line descriptor, portrait, 3–4 sentence bio (incl. one line on BioDatev), three research cards (reticulate evolution, aphid systematics, aphid galls), link row (GitHub, ORCID, Google Scholar, email) | `_quarto.yml` + `index.qmd` |
 | `/research/` | Current work: one block, phylogenomics and reticulate evolution of *Hyles* and *Rhodafra* (historical DNA, introgression vs. ILS). Earlier work: aphid systematics; aphid-induced galls; *Lipara* and gall-inquiline chloropids. No population-genomics block (no public work to show yet). Each block: question, study system, approach/methods, related publications, related code, image. Text in `content-drafts.md` | `research.qmd` + generated publication data (filtered by `lines` tag) |
 | `/publications/` | Selected publications only, grouped by year; own name highlighted; DOI/PDF/data/code links; accepted/in-press items in a separate block at the top; footer line pointing to Google Scholar and ORCID for the full list | `MyPublications.bib` + `publications.yml` |
-| `/software/` | Three repositories: Rhodafra-hyles, mosquito, taxonomist. One-line description, language, link. List `taxonomist` only once the repository exists (no dead links) | `software.yml` |
+| `/code.html` (renamed from Software, 2026-11-29) | Three repositories: Rhodafra-hyles, mosquito, taxonomist. One-line description, language, link. List `taxonomist` only once the repository exists (no dead links) | `code.yml` |
 | `/cv/` | Short web CV + downloadable `cv.pdf`. BioDatev as one positions entry. Congress communications can go here (no Talks page) | `cv.qmd` + PDF |
 
 - No separate Contact page; links on Home and in footer.

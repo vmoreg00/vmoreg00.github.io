@@ -11,12 +11,13 @@ Personal academic website of Víctor Moreno-González, built with
 | `_quarto.yml` | Single site config: name, links, email, navigation, enabled features |
 | `_brand.yml` | Colors for light and dark mode (contrast values in comments) |
 | `styles/site.scss` | Layout and typography rules (no literal colors) |
-| `*.qmd` | Pages: index, research, publications, software, cv |
+| `*.qmd` | Pages: index, research, publications, code, cv |
 | `MyPublications.bib` | Master bibliography, shared with the LaTeX CV. Do not edit for the site |
 | `publications.yml` | Site selection, research-line tags and extra links for publications |
 | `scripts/build_publications.py` | Pre-render step: `.bib` + `publications.yml` → `generated/publications.yml` (not committed) |
-| `templates/*.ejs` | Listing templates: publications, compact publications and conference contributions (Research page), software |
-| `software.yml` | Repositories on the Software page (`show: false` hides one) |
+| `templates/*.ejs` | Listing templates: publications, compact publications and conference contributions (Research page), code |
+| `code.yml` | Repositories on the Code page (`show: false` hides one) |
+| `shortcodes/social-links.lua` | `{{< social-links >}}`: GitHub/ORCID/Scholar/email buttons from `person:` in `_quarto.yml` (Home and footer) |
 | `shortcodes/figure-placeholder.lua` | `{{< figure-placeholder "description" >}}`: gray box with crossed diagonals until a photo exists |
 | `requirements.txt` | Exact versions of the Python packages used by the pre-render step |
 
